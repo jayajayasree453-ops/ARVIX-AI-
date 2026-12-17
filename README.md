@@ -1,38 +1,44 @@
-# ARVIX AI – Personal Desktop AI Assistant
+# ARVIX AI - Personal Desktop AI Assistant
 
-ARVIX AI is an AI-powered personal desktop assistant developed using Python, FastAPI, React, and Ollama. It helps users interact with an AI assistant through text and voice.
+ARVIX AI is a personal AI-powered desktop assistant developed using Python, FastAPI, React, and Ollama. It allows users to interact with an AI assistant through text and voice while providing personal memory and desktop automation capabilities.
+
+The project combines a React-based frontend with a Python backend and a locally running Large Language Model (LLM).
 
 ## Features
 
-- AI-powered conversations using Ollama.
-- Voice input using Speech Recognition.
-- Text-to-speech responses.
-- Personal memory using SQLite.
-- Desktop application automation.
-- React-based user interface.
-- FastAPI backend and REST API endpoints.
+- **AI Chat:** Interact with an AI assistant using natural language.
+- **Voice Interaction:** Capture voice input using speech recognition.
+- **Text-to-Speech:** Receive spoken responses from the assistant.
+- **Personal Memory:** Store and retrieve personal information.
+- **Desktop Automation:** Perform supported desktop tasks using Python.
+- **Modern Dashboard:** Interact through a React-based user interface.
+- **Local AI Integration:** Generate AI responses using Ollama and Llama 3.2.
 
 ## Technologies Used
 
-**Frontend**
+### Frontend
 - React
 - Vite
 - JavaScript
-- HTML and CSS
+- HTML
+- CSS
 
-**Backend**
+### Backend
 - Python
 - FastAPI
 - Uvicorn
-- SQLite
 - Requests
 
-**AI and Voice**
-- Ollama (Llama 3.2)
+### AI and Voice
+- Ollama
+- Llama 3.2
 - SpeechRecognition
 - pyttsx3
 - SoundDevice
 - SoundFile
+
+### Storage
+- JSON-based personal memory storage
 
 ## Project Structure
 
@@ -50,14 +56,22 @@ ARVIX_AI/
 ├── frontend/
 │   ├── public/
 │   ├── src/
+│   │   ├── assets/
+│   │   ├── App.jsx
+│   │   ├── App.css
+│   │   ├── index.css
+│   │   └── main.jsx
 │   ├── package.json
 │   └── vite.config.js
 │
+├── data/                  # Local runtime data
 ├── .gitignore
 └── README.md
 ```
 
 ## Requirements
+
+Before running the project, install:
 
 - Python
 - Node.js and npm
@@ -70,16 +84,21 @@ ARVIX_AI/
 
 ```bash
 git clone https://github.com/jayajayasree453-ops/ARVIX-AI-.git
+```
+
+Navigate to the project directory:
+
+```bash
 cd ARVIX-AI-
 ```
 
-### 2. Create and Activate Virtual Environment
+### 2. Create a Python Virtual Environment
 
 ```bash
 python -m venv venv
 ```
 
-Windows PowerShell:
+Activate the environment using Windows PowerShell:
 
 ```powershell
 .\venv\Scripts\Activate.ps1
@@ -93,25 +112,37 @@ python -m pip install -r backend/requirements.txt
 
 ### 4. Set Up Ollama
 
-Install Ollama and download the model:
+Install Ollama and download the Llama 3.2 model:
 
 ```bash
 ollama pull llama3.2:1b
 ```
 
-Make sure Ollama is running.
+Make sure Ollama is running before using the AI chat functionality.
 
 ### 5. Start the Backend
 
-From the project root directory:
+From the project root directory, run:
 
 ```bash
 python -m uvicorn main:app --reload --app-dir backend
 ```
 
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
 ### 6. Start the Frontend
 
-Open another terminal:
+Open a second terminal and run:
 
 ```bash
 cd frontend
@@ -119,33 +150,46 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed by Vite in your browser.
+Open the local URL displayed in the terminal by Vite.
 
 ## API Endpoints
 
 | Method | Endpoint | Description |
 |---|---|---|
 | GET | `/` | Root endpoint |
-| GET | `/health` | Health check |
-| POST | `/chat` | AI chat |
-| POST | `/voice/listen` | Voice input |
+| GET | `/health` | Backend health check |
+| POST | `/chat` | AI chat interaction |
+| POST | `/voice/listen` | Voice input interaction |
 
 ## Project Information
 
-- **Project Name:** ARVIX AI
-- **Project Type:** Full-Stack AI Desktop Assistant
-- **Developer:** Jaya (Jayasree)
-- **Education:** B.Tech – Computer Science and Engineering
-- **Development:** Individual Project
-- **Status:** Developed
+| Field | Details |
+|---|---|
+| Project Name | ARVIX AI |
+| Project Type | Full-Stack AI Desktop Assistant |
+| Developer | Jayasree |
+| Development | Individual Project |
+| Backend | Python and FastAPI |
+| Frontend | React and Vite |
+| AI Model | Llama 3.2 |
+| AI Runtime | Ollama |
 
 ## Future Enhancements
 
-- Improved AI capabilities.
-- More desktop automation features.
-- Enhanced voice interaction.
-- Additional AI integrations.
+- Enhance AI conversational capabilities.
+- Improve personal memory functionality.
+- Add more desktop automation features.
+- Improve voice recognition and response quality.
+- Integrate additional AI capabilities.
+
+## Author
+
+**Jayasree**
+
+B.Tech - Computer Science and Engineering
+
+GitHub: [jayajayasree453-ops](https://github.com/jayajayasree453-ops)
 
 ---
 
-**ARVIX AI – Your Personal AI Desktop Assistant.**
+**ARVIX AI - Your Personal AI Desktop Assistant.**
